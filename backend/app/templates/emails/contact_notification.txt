@@ -1,0 +1,7 @@
+New Contact Form Message - {{ store_name }}
+
+From: {{ sender_name }} ({{ sender_email }} / {{ sender_phone or 'N/A' }})
+Subject: {{ contact_subject }}
+
+Message:
+{{ contact_message }}

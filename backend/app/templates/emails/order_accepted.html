@@ -1,0 +1,8 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<h2 style="margin-top:0;color:#15803d;">Your Order Has Been Accepted!</h2>
+<p>Hi {{ customer_name }}, great news! {{ store_name }} has confirmed your order <strong>{{ order_number }}</strong> and started preparing your fresh groceries.</p>
+<p><strong>Order Total:</strong> Rs. {{ "%.2f"|format(total_amount) }} ({{ payment_method }})<br/>
+<strong>Delivery Address:</strong> {{ delivery_address }} - {{ pincode }}</p>
+<p>We will notify you as soon as your order is out for delivery.</p>
+{% endblock %}

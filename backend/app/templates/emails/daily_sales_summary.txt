@@ -1,0 +1,12 @@
+Daily Sales Summary ({{ report_date }}) - {{ store_name }}
+
+Total Orders: {{ total_orders }}
+Delivered: {{ delivered_orders }}
+Pending: {{ pending_orders }}
+Cancelled: {{ cancelled_orders }}
+Total Revenue: Rs. {{ "%.2f"|format(total_revenue) }}
+Low-Stock Products: {{ low_stock_count }}
+
+{% if top_products %}Top Selling Products:
+{% for tp in top_products %}- {{ tp.name }}: {{ tp.qty }} sold (Rs. {{ "%.2f"|format(tp.revenue) }})
+{% endfor %}{% endif %}

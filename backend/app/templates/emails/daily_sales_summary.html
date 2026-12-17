@@ -1,0 +1,20 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<h2 style="margin-top:0;color:#15803d;">Daily Sales Summary ({{ report_date }})</h2>
+<table width="100%" cellspacing="0" cellpadding="10" style="border-collapse:collapse;background:#f9fafb;border-radius:8px;margin:16px 0;">
+  <tr><td><strong>Total Orders:</strong></td><td align="right">{{ total_orders }}</td></tr>
+  <tr><td><strong>Delivered Orders:</strong></td><td align="right">{{ delivered_orders }}</td></tr>
+  <tr><td><strong>Pending Orders:</strong></td><td align="right">{{ pending_orders }}</td></tr>
+  <tr><td><strong>Cancelled Orders:</strong></td><td align="right">{{ cancelled_orders }}</td></tr>
+  <tr><td><strong>Total Revenue:</strong></td><td align="right" style="color:#15803d;font-weight:700;">Rs. {{ "%.2f"|format(total_revenue) }}</td></tr>
+  <tr><td><strong>Low-Stock Products:</strong></td><td align="right">{{ low_stock_count }}</td></tr>
+</table>
+{% if top_products %}
+<h3 style="margin-bottom:8px;">Top Selling Products</h3>
+<ul style="padding-left:20px;line-height:1.7;">
+  {% for tp in top_products %}
+  <li>{{ tp.name }} &mdash; {{ tp.qty }} sold (Rs. {{ "%.2f"|format(tp.revenue) }})</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

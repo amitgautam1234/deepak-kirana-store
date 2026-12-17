@@ -1,0 +1,7 @@
+Hi {{ customer_name }},
+
+Your order {{ order_number }} (Rs. {{ "%.2f"|format(total_amount) }}) has been cancelled.
+Reason: {{ cancel_reason }}
+
+For help, contact {{ store_phone }}.
+{{ store_name }}

@@ -1,0 +1,6 @@
+Low Stock Alert - {{ store_name }}
+
+Products running low:
+{% for p in products %}- {{ p.name }} ({{ p.unit }}) [{{ p.sku }}]: {{ p.stock }} left
+{% endfor %}
+Restock at: {{ frontend_url }}/admin/products

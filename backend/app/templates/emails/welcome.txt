@@ -1,0 +1,6 @@
+Welcome to {{ store_name }}, {{ customer_name }}!
+
+Thank you for registering with us. You can now browse fresh groceries, daily essentials, snacks, and household items at {{ frontend_url }}.
+
+Need help? Call us at {{ store_phone }}.
+{{ store_name }} - {{ store_address }}

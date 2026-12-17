@@ -1,0 +1,7 @@
+Hi {{ customer_name }},
+
+Your order {{ order_number }} has been accepted by {{ store_name }} and is being prepared.
+Order Total: Rs. {{ "%.2f"|format(total_amount) }} ({{ payment_method }})
+Delivery Address: {{ delivery_address }} - {{ pincode }}
+
+{{ store_name }} | {{ store_phone }}

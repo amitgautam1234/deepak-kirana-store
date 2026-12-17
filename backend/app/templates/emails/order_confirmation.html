@@ -1,0 +1,42 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<h2 style="margin-top:0;color:#15803d;">{% if is_admin_copy %}New Order Received{% else %}Order Confirmed!{% endif %}</h2>
+<p style="line-height:1.6;">
+  {% if is_admin_copy %}
+    A new order <strong>{{ order_number }}</strong> has been placed by <strong>{{ customer_name }}</strong> ({{ customer_phone }}).
+  {% else %}
+    Hi {{ customer_name }}, thank you for shopping with {{ store_name }}! We have received your order <strong>{{ order_number }}</strong>.
+  {% endif %}
+</p>
+<table width="100%" cellspacing="0" cellpadding="8" style="border-collapse:collapse;margin:16px 0;font-size:14px;">
+  <thead>
+    <tr style="background:#f3f4f6;text-align:left;">
+      <th style="border-bottom:1px solid #e5e7eb;">Item</th>
+      <th style="border-bottom:1px solid #e5e7eb;">Qty</th>
+      <th style="border-bottom:1px solid #e5e7eb;text-align:right;">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td style="border-bottom:1px solid #f3f4f6;">{{ item.name }} <span style="color:#6b7280;font-size:12px;">({{ item.unit }})</span></td>
+      <td style="border-bottom:1px solid #f3f4f6;">{{ item.quantity }}</td>
+      <td style="border-bottom:1px solid #f3f4f6;text-align:right;">Rs. {{ "%.2f"|format(item.line_total) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<table width="100%" cellspacing="0" cellpadding="4" style="font-size:14px;">
+  <tr><td>Subtotal:</td><td align="right">Rs. {{ "%.2f"|format(subtotal) }}</td></tr>
+  {% if discount_amount and discount_amount > 0 %}
+  <tr style="color:#15803d;"><td>Coupon Discount:</td><td align="right">- Rs. {{ "%.2f"|format(discount_amount) }}</td></tr>
+  {% endif %}
+  <tr><td>Delivery Charge:</td><td align="right">{% if delivery_charge == 0 %}FREE{% else %}Rs. {{ "%.2f"|format(delivery_charge) }}{% endif %}</td></tr>
+  <tr style="font-weight:700;font-size:16px;"><td>Grand Total ({{ payment_method }}):</td><td align="right" style="color:#15803d;">Rs. {{ "%.2f"|format(total_amount) }}</td></tr>
+</table>
+<div style="margin-top:20px;padding:14px;background:#f9fafb;border-radius:8px;font-size:13px;">
+  <strong>Delivery Address:</strong><br/>
+  {{ customer_name }} ({{ customer_phone }})<br/>
+  {{ delivery_address }}{% if landmark %}, Near {{ landmark }}{% endif %} - {{ pincode }}
+</div>
+{% endblock %}

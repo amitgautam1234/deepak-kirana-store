@@ -1,0 +1,295 @@
+:root {
+  --dks-green: #15803d;
+  --dks-green-bright: #16a34a;
+  --dks-green-dark: #14532d;
+  --dks-green-soft: #ecfdf5;
+  --dks-yellow: #facc15;
+  --dks-yellow-dark: #ca8a04;
+  --dks-bg: #f6f8f6;
+  --dks-surface: #ffffff;
+  --dks-border: #e5ece7;
+  --dks-text: #111827;
+  --dks-muted: #6b7280;
+  --dks-radius: 14px;
+  --dks-shadow: 0 4px 20px rgba(17, 24, 39, 0.06);
+  --dks-shadow-hover: 0 10px 28px rgba(21, 128, 61, 0.14);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--dks-bg);
+  color: var(--dks-text);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, .brand-font {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Navbar */
+.dks-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--dks-border);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+}
+
+.dks-logo-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--dks-green), var(--dks-green-bright));
+  color: var(--dks-yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 10px rgba(21, 128, 61, 0.25);
+}
+
+.dks-search-box {
+  background: #f3f6f4;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.dks-search-box:focus-within {
+  background: #ffffff;
+  border-color: var(--dks-green-bright);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.dks-search-box input {
+  background: transparent;
+  border: none;
+  box-shadow: none !important;
+}
+
+/* Buttons */
+.btn-dks-primary {
+  background: var(--dks-green);
+  border-color: var(--dks-green);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.btn-dks-primary:hover {
+  background: var(--dks-green-dark);
+  border-color: var(--dks-green-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-dks-yellow {
+  background: var(--dks-yellow);
+  border-color: var(--dks-yellow);
+  color: #14532d;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.btn-dks-yellow:hover {
+  background: #eab308;
+  border-color: #eab308;
+  color: #14532d;
+}
+
+/* Hero Banner */
+.dks-hero {
+  background: linear-gradient(125deg, #14532d 0%, #15803d 55%, #16a34a 100%);
+  border-radius: 22px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.dks-hero::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Category Cards */
+.dks-cat-card {
+  background: var(--dks-surface);
+  border: 1px solid var(--dks-border);
+  border-radius: 16px;
+  transition: all 0.22s ease;
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.dks-cat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--dks-shadow-hover);
+  border-color: var(--dks-green-bright);
+  color: var(--dks-green);
+}
+
+.dks-cat-img {
+  height: 105px;
+  width: 100%;
+  object-fit: cover;
+  background: #eef5f0;
+}
+
+/* Product Cards */
+.dks-product-card {
+  background: var(--dks-surface);
+  border: 1px solid var(--dks-border);
+  border-radius: 16px;
+  transition: all 0.22s ease;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.dks-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--dks-shadow-hover);
+  border-color: #bbf7d0;
+}
+
+.dks-product-img-wrap {
+  position: relative;
+  height: 170px;
+  background: #f8faf8;
+  overflow: hidden;
+}
+
+.dks-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.dks-product-card:hover .dks-product-img {
+  transform: scale(1.05);
+}
+
+.dks-discount-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--dks-green);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.dks-demo-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #4b5563;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.dks-qty-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--dks-green);
+  color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  font-weight: 700;
+}
+
+.dks-qty-pill button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 5px 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dks-qty-pill button:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* Owner Spotlight */
+.dks-owner-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  border: 1px solid #bbf7d0;
+  border-radius: 20px;
+  box-shadow: var(--dks-shadow);
+}
+
+.dks-owner-photo {
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 4px solid var(--dks-yellow);
+  box-shadow: 0 10px 25px rgba(21, 128, 61, 0.2);
+}
+
+/* Admin Sidebar */
+.dks-admin-sidebar {
+  min-height: 100vh;
+  background: #0f291e;
+  color: #d1fae5;
+}
+
+.dks-admin-sidebar .nav-link {
+  color: #a7f3d0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  transition: all 0.15s ease;
+}
+
+.dks-admin-sidebar .nav-link:hover,
+.dks-admin-sidebar .nav-link.router-link-active {
+  background: rgba(250, 204, 21, 0.16);
+  color: #facc15;
+}
+
+/* Status Badges */
+.status-Pending { background: #fef3c7; color: #92400e; }
+.status-Confirmed { background: #dbeafe; color: #1e40af; }
+.status-Preparing { background: #e0e7ff; color: #3730a3; }
+.status-Out { background: #ffedd5; color: #9a3412; }
+.status-Delivered { background: #dcfce7; color: #166534; }
+.status-Cancelled { background: #fee2e2; color: #991b1b; }
+
+/* Toast container */
+.dks-toast-stack {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1090;
+  max-width: 360px;
+}
+
+@media (max-width: 576px) {
+  .dks-owner-photo {
+    width: 140px;
+    height: 140px;
+  }
+}

@@ -1,0 +1,14 @@
+{% if is_admin_copy %}New Order Received{% else %}Order Confirmed{% endif %} - {{ order_number }}
+
+Customer: {{ customer_name }} ({{ customer_phone }})
+Address: {{ delivery_address }}{% if landmark %}, Near {{ landmark }}{% endif %} - {{ pincode }}
+
+Items:
+{% for item in items %}- {{ item.name }} ({{ item.unit }}) x {{ item.quantity }} = Rs. {{ "%.2f"|format(item.line_total) }}
+{% endfor %}
+Subtotal: Rs. {{ "%.2f"|format(subtotal) }}
+Discount: Rs. {{ "%.2f"|format(discount_amount or 0) }}
+Delivery: Rs. {{ "%.2f"|format(delivery_charge or 0) }}
+Grand Total ({{ payment_method }}): Rs. {{ "%.2f"|format(total_amount) }}
+
+{{ store_name }} | {{ store_phone }}

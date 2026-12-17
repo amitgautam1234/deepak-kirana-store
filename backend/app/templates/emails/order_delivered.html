@@ -1,0 +1,7 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<h2 style="margin-top:0;color:#15803d;">Order Delivered Successfully!</h2>
+<p>Hi {{ customer_name }}, your order <strong>{{ order_number }}</strong> (Rs. {{ "%.2f"|format(total_amount) }}) has been delivered.</p>
+<p>Thank you for supporting your neighborhood store, <strong>{{ store_name }}</strong>. We hope everything arrived fresh and in great condition!</p>
+<p style="margin:20px 0;"><a href="{{ frontend_url }}/products" style="display:inline-block;background:#16a34a;color:#ffffff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:600;">Order Again</a></p>
+{% endblock %}

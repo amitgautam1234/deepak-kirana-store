@@ -1,0 +1,6 @@
+Hi {{ customer_name }},
+
+Your order {{ order_number }} (Rs. {{ "%.2f"|format(total_amount) }}) has been delivered!
+Thank you for shopping with {{ store_name }}.
+
+{{ store_name }} | {{ store_phone }}

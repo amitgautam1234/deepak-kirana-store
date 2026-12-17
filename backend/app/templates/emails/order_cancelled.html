@@ -1,0 +1,7 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<h2 style="margin-top:0;color:#dc2626;">Order Cancelled</h2>
+<p>Hi {{ customer_name }}, your order <strong>{{ order_number }}</strong> (Rs. {{ "%.2f"|format(total_amount) }}) has been cancelled.</p>
+<p><strong>Reason:</strong> {{ cancel_reason }}</p>
+<p>If you have any questions or would like to place a new order, please contact us at {{ store_phone }}.</p>
+{% endblock %}

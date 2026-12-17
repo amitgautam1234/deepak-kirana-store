@@ -1,0 +1,8 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<h2 style="margin-top:0;color:#15803d;">Your Order is Out for Delivery!</h2>
+<p>Hi {{ customer_name }}, your order <strong>{{ order_number }}</strong> has been packed and dispatched from {{ store_name }}.</p>
+<p><strong>Amount Payable ({{ payment_method }}):</strong> Rs. {{ "%.2f"|format(total_amount) }}<br/>
+<strong>Delivering to:</strong> {{ delivery_address }} - {{ pincode }}</p>
+<p>Please keep your phone reachable. Need assistance? Call {{ store_phone }}.</p>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<h2 style="margin-top:0;color:#15803d;">New Contact Form Message</h2>
+<p><strong>From:</strong> {{ sender_name }} ({{ sender_email }}{% if sender_phone %} | {{ sender_phone }}{% endif %})</p>
+<p><strong>Subject:</strong> {{ contact_subject }}</p>
+<div style="padding:14px;background:#f9fafb;border-left:4px solid #16a34a;border-radius:4px;white-space:pre-line;">{{ contact_message }}</div>
+{% endblock %}
